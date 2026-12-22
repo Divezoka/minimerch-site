@@ -6,8 +6,8 @@
     <meta name="description" content="Entre em contato com a Mini Merch." />
     <title>Contato — Mini Merch</title>
     <link rel="icon" href="images/logo-mini-merch-final.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=17" />
-    <script src="site.js?v=17" defer></script>
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script src="site.js?v=18" defer></script>
   </head>
   <body class="contact-page" data-back-href="index.html">
     <div class="page-shell">
@@ -28,14 +28,14 @@
 
             <div class="contact-title-row">
               <h2>Contato</h2>
-              <a href="mailto:contato@minimerch.com.br?subject=Or%C3%A7amento%20Mini%20Merch" class="contact-channel" aria-label="Enviar email para a Mini Merch"><img src="images/email.svg" alt="" /></a>
+              <button type="submit" form="contact-form" class="contact-channel" aria-label="Preencher e enviar email para a Mini Merch"><img src="images/email.svg" alt="" /></button>
             </div>
 
-            <form class="contact-form" data-placeholder-form>
-              <label>Nome<input type="text" name="name" placeholder="Ex: Henrique Teixeira" /></label>
-              <label>Email<input type="email" name="email" placeholder="seuemail@email.com.br" /></label>
-              <label>Telefone<input type="tel" name="phone" placeholder="11 99999 9999" /></label>
-              <label class="message-field">Mensagem<textarea name="message" placeholder="Ex: sua mensagem"></textarea></label>
+            <form id="contact-form" class="contact-form" data-contact-form>
+              <label>Nome<input type="text" name="name" autocomplete="name" placeholder="Ex: Henrique Teixeira" required /></label>
+              <label>Email<input type="email" name="email" autocomplete="email" placeholder="seuemail@email.com.br" required /></label>
+              <label>Telefone<input type="tel" name="phone" autocomplete="tel" placeholder="11 99999 9999" required /></label>
+              <label class="message-field">Mensagem<textarea name="message" placeholder="Ex: sua mensagem" required></textarea></label>
               <button type="submit">Enviar mensagem</button>
             </form>
           </div>

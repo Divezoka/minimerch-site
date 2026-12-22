@@ -886,8 +886,12 @@ img {
 
 .contact-channel {
   display: grid;
+  padding: 0;
+  border: 0;
   border-left: 1px solid var(--line);
+  border-radius: 0;
   background: var(--green);
+  cursor: pointer;
   place-items: center;
 }
 

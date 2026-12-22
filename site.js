@@ -248,8 +248,45 @@ document.addEventListener("click", (event) => {
   if (placeholder) event.preventDefault();
 });
 
-document.querySelectorAll("[data-placeholder-form]").forEach((form) => {
-  form.addEventListener("submit", (event) => event.preventDefault());
+document.querySelectorAll("[data-contact-form]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const name = data.get("name").trim();
+    const email = data.get("email").trim();
+    const phone = data.get("phone").trim();
+    const message = data.get("message").trim();
+    const subject = `Orçamento Mini Merch — ${name}`;
+    const body = [
+      "Olá, Mini Merch!",
+      "",
+      "Gostaria de solicitar um orçamento.",
+      "",
+      `Nome: ${name}`,
+      `Email para retorno: ${email}`,
+      `Telefone: ${phone}`,
+      "",
+      "Mensagem:",
+      message,
+    ].join("\n");
+    const gmailUrl = new URL("https://mail.google.com/mail/");
+    gmailUrl.search = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: "contato@minimerch.com.br",
+      su: subject,
+      body,
+    });
+    const emailWindow = window.open(gmailUrl, "_blank");
+
+    if (emailWindow) {
+      emailWindow.opener = null;
+      return;
+    }
+
+    window.location.href = `mailto:contato@minimerch.com.br?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 });
 
 const slideshowTimers = new WeakMap();
