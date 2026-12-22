@@ -106,7 +106,7 @@ function headerMarkup() {
       ? `<a class="header-action-link" href="${contactHref}" aria-label="Ir para contato"><img src="images/contato.svg" alt="Contato" /></a>`
       : "";
   const announcementGroup = Array.from(
-    { length: 4 },
+    { length: 12 },
     () => `<span>Pedidos e orçamentos apenas via WhatsApp</span><b aria-hidden="true">•</b>`,
   ).join("");
 
@@ -200,7 +200,7 @@ function productDetailMarkup(product) {
     .map(([quantity, price]) => `
       <div class="product-price-row">
         <span>${quantity}</span>
-        <strong>${price}</strong>
+        <strong>${price}<small>/un</small></strong>
       </div>`)
     .join("");
 
@@ -255,11 +255,12 @@ function startProductSlideshow(card) {
   const prefix = media?.dataset.slideshowPrefix;
   if (!image || !prefix) return;
 
-  let frame = 1;
+  let frame = 2;
+  image.src = `images/${prefix}-${frame}.jpg`;
   const timer = window.setInterval(() => {
     frame = (frame % 4) + 1;
     image.src = `images/${prefix}-${frame}.jpg`;
-  }, 2000);
+  }, 1000);
   slideshowTimers.set(card, { timer, image, prefix });
 }
 

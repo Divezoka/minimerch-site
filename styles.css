@@ -107,7 +107,8 @@ img {
 }
 
 .announcement-track {
-  animation: announcement-marquee 22s linear infinite;
+  animation: announcement-marquee 60s linear infinite;
+  will-change: transform;
 }
 
 .announcement-group span {
@@ -149,7 +150,7 @@ img {
 }
 
 .header-action-link img {
-  width: min(72%, 110px);
+  width: min(61%, 94px);
 }
 
 .brand,
@@ -175,10 +176,6 @@ img {
 
 .home-page .brand img {
   width: 95px;
-}
-
-.home-page .header-action-link img {
-  width: min(61%, 94px);
 }
 
 .nav-icon {
@@ -304,8 +301,9 @@ img {
 
 .product-media {
   display: grid;
+  height: min(25vw, 460px);
   overflow: hidden;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: auto;
   border-bottom: 1px solid var(--line);
   place-items: end center;
 }
@@ -353,9 +351,10 @@ img {
   min-width: 0;
   grid-column: 2;
   grid-row: 1;
-  border-left: 1px solid var(--line);
+  border-left: 0;
   border-bottom: 1px solid var(--line);
   background: var(--green);
+  box-shadow: inset 1px 0 0 var(--line);
   place-items: center;
 }
 
@@ -363,6 +362,12 @@ img {
   width: 70%;
   height: 70%;
   object-fit: contain;
+}
+
+@media (min-width: 901px) {
+  .home-page .whatsapp-button img {
+    transform: translateY(-7%);
+  }
 }
 
 .whatsapp-button span {
@@ -415,6 +420,13 @@ img {
   font-family: var(--mono);
   font-size: 1.05rem;
   font-weight: 700;
+}
+
+.price-table strong small,
+.product-price-row strong small {
+  margin-left: 0.22em;
+  font-size: 50%;
+  font-weight: 400;
 }
 
 .price-table span:nth-of-type(1),
@@ -752,8 +764,9 @@ img {
 .product-whatsapp-tower {
   display: grid;
   min-width: 0;
-  border-left: 1px solid var(--line);
+  border-left: 0;
   background: var(--green);
+  box-shadow: inset 1px 0 0 var(--line);
   place-items: center;
 }
 
@@ -761,7 +774,6 @@ img {
   width: min(62%, 108px);
   height: auto;
   background: var(--green);
-  transform: translateX(-1px);
 }
 
 .product-detail-spacer {
@@ -1176,6 +1188,7 @@ img {
     border-right: 0;
     border-bottom: 1px solid var(--line);
     border-left: 0;
+    box-shadow: none;
     place-items: stretch;
   }
 
@@ -1405,6 +1418,7 @@ img {
   .product-whatsapp-tower {
     border-top: 1px solid var(--line);
     border-left: 0;
+    box-shadow: none;
   }
 
   .product-whatsapp-tower img {
