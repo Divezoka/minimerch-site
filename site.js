@@ -215,7 +215,7 @@ function productDetailMarkup(product) {
         </div>
         <div class="product-detail-order">
           <div class="product-price-rows">${prices}</div>
-          <a class="product-whatsapp-tower placeholder-link" href="#" aria-label="Pedir ${product.title} pelo WhatsApp">
+          <a class="product-whatsapp-tower" data-whatsapp-product="${product.title}" href="https://wa.me/5519998811307" target="_blank" rel="noopener noreferrer" aria-label="Pedir ${product.title} pelo WhatsApp">
             <img src="images/whatsapp-final.svg" alt="" />
           </a>
         </div>
@@ -235,6 +235,12 @@ document.querySelectorAll("[data-product-detail]").forEach((element) => {
 
 document.querySelectorAll("[data-site-footer]").forEach((element) => {
   element.innerHTML = footerMarkup();
+});
+
+document.querySelectorAll("[data-whatsapp-product]").forEach((link) => {
+  const product = link.dataset.whatsappProduct;
+  const message = `Olá! Gostaria de solicitar um orçamento para ${product}.`;
+  link.href = `https://wa.me/5519998811307?text=${encodeURIComponent(message)}`;
 });
 
 document.addEventListener("click", (event) => {
