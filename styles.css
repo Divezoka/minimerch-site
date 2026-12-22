@@ -167,14 +167,10 @@ img {
 .brand {
   display: grid;
   padding: 10px 18px;
-  place-items: center start;
+  place-items: center;
 }
 
 .brand img {
-  width: 112px;
-}
-
-.home-page .brand img {
   width: 95px;
 }
 
@@ -1091,10 +1087,6 @@ img {
   }
 
   .brand img {
-    width: 90px;
-  }
-
-  .home-page .brand img {
     width: 77px;
   }
 
