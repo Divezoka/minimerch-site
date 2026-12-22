@@ -973,6 +973,7 @@ img {
   border-bottom: 1px solid var(--line);
   background: linear-gradient(90deg, #9cff9f, #fff 52%, #9cff9f);
   align-items: center;
+  justify-content: center;
 }
 
 .contact-slogan p {
