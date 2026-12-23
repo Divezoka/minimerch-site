@@ -201,7 +201,7 @@ img {
   min-height: 34px;
   padding: 10px 16px 7px;
   border-bottom: 1px solid var(--line);
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
@@ -1113,7 +1113,7 @@ img {
   .tagline {
     min-height: 30px;
     padding: 9px 8px 7px;
-    font-size: 0.58rem;
+    font-size: 0.67rem;
   }
 
   .hero {
