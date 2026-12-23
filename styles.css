@@ -361,8 +361,15 @@ img {
 }
 
 @media (min-width: 901px) {
+  .home-page .whatsapp-button {
+    position: relative;
+  }
+
   .home-page .whatsapp-button img {
-    transform: translateY(-7%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
   }
 }
 
@@ -1201,8 +1208,8 @@ img {
   }
 
   .whatsapp-button img {
-    width: 34px;
-    height: 34px;
+    width: 31px;
+    height: 31px;
     border-right: 0;
     align-self: center;
     justify-self: center;
