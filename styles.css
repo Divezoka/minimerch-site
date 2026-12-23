@@ -873,7 +873,7 @@ img {
 
 .contact-title-row {
   display: grid;
-  grid-template-columns: 1fr 164px;
+  grid-template-columns: 2fr 1fr;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1470,7 +1470,7 @@ img {
   }
 
   .contact-title-row {
-    grid-template-columns: 1fr 124px;
+    grid-template-columns: 2fr 1fr;
   }
 
   .contact-title-row h2 {
