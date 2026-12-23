@@ -59,10 +59,10 @@ const products = {
       "Etiqueta na gola",
     ],
     sizes: {
-      P: ["Medidas a confirmar"],
-      M: ["Medidas a confirmar"],
-      G: ["Medidas a confirmar"],
-      GG: ["Medidas a confirmar"],
+      P: ["Comprimento 72 cm", "Tórax 53 cm", "Mangas 22 cm"],
+      M: ["Comprimento 74 cm", "Tórax 55 cm", "Mangas 23 cm"],
+      G: ["Comprimento 76 cm", "Tórax 57 cm", "Mangas 24 cm"],
+      GG: ["Comprimento 78 cm", "Tórax 59 cm", "Mangas 25 cm"],
     },
     prices: [
       ["Mínimo 12 unidades", "R$74"],
@@ -83,10 +83,10 @@ const products = {
       "Etiqueta na gola",
     ],
     sizes: {
-      P: ["Medidas a confirmar"],
-      M: ["Medidas a confirmar"],
-      G: ["Medidas a confirmar"],
-      GG: ["Medidas a confirmar"],
+      P: ["Comprimento 72 cm", "Tórax 53 cm", "Mangas 22 cm"],
+      M: ["Comprimento 74 cm", "Tórax 55 cm", "Mangas 23 cm"],
+      G: ["Comprimento 76 cm", "Tórax 57 cm", "Mangas 24 cm"],
+      GG: ["Comprimento 78 cm", "Tórax 59 cm", "Mangas 25 cm"],
     },
     prices: [
       ["Mínimo 12 unidades", "R$74"],
