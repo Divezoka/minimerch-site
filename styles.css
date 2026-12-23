@@ -1048,6 +1048,12 @@ img {
   text-align: center;
 }
 
+.made-by-dive {
+  margin-left: 0.65em;
+  color: #686868;
+  font-weight: 500;
+}
+
 .home-footer-spacer {
   min-height: clamp(90px, 8vw, 145px);
   border-bottom: 1px solid var(--line);

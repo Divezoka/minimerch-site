@@ -137,7 +137,7 @@ function standardFooterMarkup() {
         <div><strong>Frete grátis</strong><br />Para todo estado<br />de São Paulo</div>
       </div>
       <div class="footer-contacts"><span>19 99881 1307</span><span>contato@minimerch.com.br</span></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados.</div>
+      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
 
@@ -145,7 +145,7 @@ function homeFooterMarkup() {
   return `
     <footer class="site-footer home-footer">
       <div class="home-footer-spacer" aria-hidden="true"></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados.</div>
+      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
 
@@ -153,7 +153,7 @@ function contactFooterMarkup() {
   return `
     <footer class="site-footer contact-footer">
       <div class="contact-footer-spacer" aria-hidden="true"></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados.</div>
+      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
 
@@ -168,7 +168,7 @@ function productFooterMarkup() {
         <span class="product-footer-space" aria-hidden="true"></span>
         <div class="product-footer-shipping"><strong>Frete grátis</strong><br />Para todo Brasil</div>
       </div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados.</div>
+      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
 
