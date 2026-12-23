@@ -933,6 +933,10 @@ img {
   text-indent: 12px;
 }
 
+.contact-form label:nth-child(3) {
+  border-right: 0;
+}
+
 .contact-form input {
   height: 44px;
   margin-top: 9px;
