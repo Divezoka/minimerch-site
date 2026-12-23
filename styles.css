@@ -790,7 +790,7 @@ img {
 }
 
 .product-price-row strong em {
-  font-size: 72%;
+  font-size: 100%;
   font-style: normal;
   line-height: 1.2;
   white-space: nowrap;
@@ -1472,7 +1472,7 @@ img {
   }
 
   .product-price-row strong em {
-    font-size: 0.58rem;
+    font-size: 1em;
   }
 
   .product-whatsapp-tower {
