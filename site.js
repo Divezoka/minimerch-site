@@ -51,7 +51,7 @@ const products = {
     title: "Camiseta regular preto",
     imagePrefix: "regular-preto",
     specs: [
-      "Malha penteada 165g",
+      "Meia malha 30.1 165g",
       "Estampas em silk screen",
       "Costuras rebatidas",
       "Gola com 2 cm",
@@ -75,7 +75,7 @@ const products = {
     title: "Camiseta regular off-white",
     imagePrefix: "regular-off",
     specs: [
-      "Malha penteada 165g",
+      "Meia malha 30.1 165g",
       "Estampas em silk screen",
       "Costuras rebatidas",
       "Gola com 2 cm",
@@ -144,6 +144,7 @@ function standardFooterMarkup() {
 function homeFooterMarkup() {
   return `
     <footer class="site-footer home-footer">
+      <div class="home-footer-accent" aria-hidden="true"></div>
       <div class="home-footer-spacer" aria-hidden="true"></div>
       <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
@@ -166,7 +167,10 @@ function productFooterMarkup() {
           <div><span>19 99881 1307</span><span>contato@minimerch.com.br</span></div>
         </div>
         <span class="product-footer-space" aria-hidden="true"></span>
-        <div class="product-footer-shipping"><strong>Frete grátis</strong><br />Para todo Brasil</div>
+        <div class="product-footer-shipping">
+          <p><strong>Frete grátis</strong><br />Para todo estado de São Paulo</p>
+          <span>Prazo de produção de até 15 dias corridos</span>
+        </div>
       </div>
       <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
@@ -200,7 +204,7 @@ function productDetailMarkup(product) {
     .map(([quantity, price]) => `
       <div class="product-price-row">
         <span>${quantity}</span>
-        <strong>${price}<small>/un</small></strong>
+        <strong><span>${price}<small>/u</small></span><em>3x sem juros</em></strong>
       </div>`)
     .join("");
 
@@ -208,7 +212,11 @@ function productDetailMarkup(product) {
     <section class="product-detail-stage" aria-labelledby="product-title">
       <div class="product-detail-gallery">${images}</div>
       <div class="product-detail-panel">
-        <h1 id="product-title">${product.title}</h1>
+        <div class="product-detail-heading">
+          <h1 id="product-title">${product.title}</h1>
+          <p>Liberdade para<br />montar sua grade</p>
+          <p>Pedidos e<br />orçamentos<br />somente<br />via WhatsApp</p>
+        </div>
         <div class="product-detail-specs">
           <ul>${specs}</ul>
           <dl>${sizes}</dl>
