@@ -129,6 +129,29 @@ function headerMarkup() {
     </header>`;
 }
 
+function syncAnnouncementMarquee(header) {
+  const track = header.querySelector(".announcement-track");
+  if (!track) return;
+
+  const duration = 60000;
+  const storageKey = "mini-merch-announcement-started-at";
+  let startedAt = Date.now();
+
+  try {
+    const savedStart = Number(sessionStorage.getItem(storageKey));
+    if (Number.isFinite(savedStart) && savedStart > 0 && savedStart <= startedAt) {
+      startedAt = savedStart;
+    } else {
+      sessionStorage.setItem(storageKey, String(startedAt));
+    }
+  } catch {
+    // The marquee still works normally if storage is unavailable.
+  }
+
+  const elapsed = (Date.now() - startedAt) % duration;
+  track.style.animationDelay = `-${elapsed}ms`;
+}
+
 function standardFooterMarkup() {
   return `
     <footer class="site-footer">
@@ -145,7 +168,7 @@ function homeFooterMarkup() {
   return `
     <footer class="site-footer home-footer">
       <div class="home-footer-accent" aria-hidden="true"></div>
-      <div class="home-footer-spacer" aria-hidden="true"></div>
+      <div class="home-footer-spacer footer-spacer" aria-hidden="true"></div>
       <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
@@ -153,7 +176,7 @@ function homeFooterMarkup() {
 function contactFooterMarkup() {
   return `
     <footer class="site-footer contact-footer">
-      <div class="contact-footer-spacer" aria-hidden="true"></div>
+      <div class="contact-footer-spacer footer-spacer" aria-hidden="true"></div>
       <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
@@ -172,6 +195,7 @@ function productFooterMarkup() {
           <span>Prazo de produção de até 15 dias corridos</span>
         </div>
       </div>
+      <div class="product-footer-spacer footer-spacer" aria-hidden="true"></div>
       <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
     </footer>`;
 }
@@ -234,6 +258,7 @@ function productDetailMarkup(product) {
 
 document.querySelectorAll("[data-site-header]").forEach((element) => {
   element.innerHTML = headerMarkup();
+  syncAnnouncementMarquee(element);
 });
 
 document.querySelectorAll("[data-product-detail]").forEach((element) => {
