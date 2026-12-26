@@ -6,49 +6,55 @@
     <meta name="description" content="Entre em contato com a Mini Merch." />
     <title>Contato — Mini Merch</title>
     <link rel="icon" href="images/logo-mini-merch-final.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=34" />
-    <script src="site.js?v=29" defer></script>
+    <link rel="stylesheet" href="styles.css?v=39" />
+    <script src="site.js?v=34" defer></script>
   </head>
-  <body class="contact-page" data-back-href="/">
+  <body class="contact-page">
     <div class="page-shell">
       <div data-site-header></div>
 
       <main>
         <section class="contact-intro">
           <div class="contact-copy">
-            <h1>Conheça a Mini Merch</h1>
+            <h1><span class="only-web">Conheça a Mini Merch!</span><span class="only-mobile">Prazer, Mini Merch!</span></h1>
             <div class="contact-description">
-              <p>A Mini Merch produz vestuário de alta qualidade com estampas exclusivas em silk screen.</p>
+              <p>A Mini Merch produz camisetas de alta qualidade com estampas exclusivas em silk screen.</p>
               <p>Nossa estamparia própria garante autonomia e qualidade mesmo em pedidos de menor volume.</p>
               <p>Nosso diferencial está na criação de artes personalizadas, pensadas para elevar o branding da sua marca.</p>
-              <p>As artes são desenvolvidas pelo designer Caiê Perez que atua no mercado de moda a mais de 20 anos. Ao longo de sua carreira, Caiê colaborou com marcas como: BAW, Stussy, Carhartt WIP, Reebok, Diadora, Ellesse, Starter, Olympikus, High Company, OUS, Kenner, C&amp;A, Renner, Disney, Hello Kitty, Smiley, Coca-Cola, Looney Tunes, entre outras.</p>
+              <p>As artes são desenvolvidas pelo designer Caiê Perez que atua no mercado de moda há mais de 20 anos. Ao longo de sua carreira, Caiê colaborou com marcas como: Stussy, Carhartt WIP, Reebok, Diadora, Ellesse, Olympikus, Coca-Cola, Ballantine’s, Disney, MTV, Hello Kitty, Smiley, C&amp;A, Renner, BAW, Cabana Burger, entre outras...</p>
               <p>Uniformes, brindes ou merchandising?</p>
               <p>Manda um zap pra Mini Merch!</p>
             </div>
 
-            <div class="contact-title-row">
+            <div class="brand-strip-wrap brand-strip-mobile" data-brand-strip></div>
+
+            <div class="contact-title-row" id="contato">
               <h2>Contato</h2>
               <button type="submit" form="contact-form" class="contact-channel" aria-label="Preencher e enviar email para a Mini Merch"><img src="images/email.svg" alt="" /></button>
             </div>
 
             <form id="contact-form" class="contact-form" data-contact-form>
-              <label>Nome<input type="text" name="name" autocomplete="name" placeholder="Ex: Henrique Teixeira" required /></label>
-              <label>Email<input type="email" name="email" autocomplete="email" placeholder="seuemail@email.com.br" required /></label>
-              <label>Telefone<input type="tel" name="phone" autocomplete="tel" placeholder="11 99999 9999" required /></label>
-              <label class="message-field">Mensagem<textarea name="message" wrap="soft" placeholder="Ex: sua mensagem" required></textarea></label>
+              <label><span>Nome</span><input type="text" name="name" autocomplete="name" placeholder="Ex: Henrique Teixeira" data-placeholder-mobile="Ex. Henrique Teixeira" required /></label>
+              <label><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="seuemail@email.com.br" data-placeholder-mobile="seuemail@email.com" required /></label>
+              <label><span>Telefone</span><input type="tel" name="phone" autocomplete="tel" placeholder="11 99999 9999" data-placeholder-mobile="19 99999 9999" required /></label>
+              <label class="message-field"><span>Mensagem</span><textarea name="message" wrap="soft" placeholder="Ex: sua mensagem" data-placeholder-mobile="Ex: Olá tudo bem?" required></textarea></label>
               <button type="submit">Enviar mensagem</button>
             </form>
           </div>
 
           <div class="contact-art" aria-hidden="true">
             <div class="screen-frame contact-screen">
-              <img src="images/quadro-silk.png" alt="" />
+              <img src="images/quadro.webp" alt="" />
+              <img class="screen-logo" src="images/logo-quadro.svg" alt="" />
             </div>
           </div>
         </section>
 
+        <div class="brand-strip-wrap brand-strip-desktop" data-brand-strip></div>
+
         <section class="contact-slogan" aria-label="Eleve seu branding com a Mini Merch">
-          <img src="images/eleve-1-linha.svg" alt="Eleve seu branding com a Mini Merch" />
+          <img class="only-web" src="images/eleve-1-linha.svg" alt="" />
+          <img class="only-mobile" src="images/eleve-4-linhas.svg" alt="" />
         </section>
       </main>
 

@@ -1,3 +1,33 @@
+/*
+ * --u em px, medido na página. O Safari aplica o zoom duas vezes em font-size
+ * quando a unidade vem de vw ou cqw, e o texto estoura a caixa. Em px não.
+ * O CSS mantém a versão em cqw para quando este arquivo não carrega.
+ */
+function syncUnit() {
+  const shell = document.querySelector(".page-shell");
+  if (!shell) return;
+
+  const ruler = document.createElement("div");
+  ruler.style.cssText = "position:absolute;top:0;left:0;width:100%;height:0;visibility:hidden";
+  ruler.setAttribute("aria-hidden", "true");
+  shell.prepend(ruler);
+
+  const update = () => {
+    const width = ruler.getBoundingClientRect().width;
+    if (!width) return;
+    const root = document.documentElement;
+    const artboard = parseFloat(getComputedStyle(root).getPropertyValue("--artboard")) || 1920;
+    const unit = `${width / artboard}px`;
+    if (root.style.getPropertyValue("--u") !== unit) root.style.setProperty("--u", unit);
+  };
+
+  update();
+  window.addEventListener("resize", update);
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(ruler);
+}
+
+syncUnit();
+
 const products = {
   "oversized-preto": {
     title: "Camiseta oversized preto",
@@ -17,10 +47,10 @@ const products = {
       GG: ["Comprimento 80 cm", "Tórax 61 cm", "Mangas 27 cm"],
     },
     prices: [
-      ["Mínimo 12 unidades", "R$84"],
-      ["13–24 unidades", "R$79"],
-      ["25–47 unidades", "R$74"],
-      ["Acima 48 unidades", "R$69"],
+      ["Mínimo 12 unidades", "R$94"],
+      ["13-24 unidades", "R$89"],
+      ["25-47 unidades", "R$84"],
+      ["Acima 48 unidades", "R$79"],
     ],
   },
   "oversized-off": {
@@ -41,10 +71,10 @@ const products = {
       GG: ["Comprimento 80 cm", "Tórax 61 cm", "Mangas 27 cm"],
     },
     prices: [
-      ["Mínimo 12 unidades", "R$84"],
-      ["13–24 unidades", "R$79"],
-      ["25–47 unidades", "R$74"],
-      ["Acima 48 unidades", "R$69"],
+      ["Mínimo 12 unidades", "R$94"],
+      ["13-24 unidades", "R$89"],
+      ["25-47 unidades", "R$84"],
+      ["Acima 48 unidades", "R$79"],
     ],
   },
   "regular-preto": {
@@ -65,10 +95,10 @@ const products = {
       GG: ["Comprimento 78 cm", "Tórax 59 cm", "Mangas 25 cm"],
     },
     prices: [
-      ["Mínimo 12 unidades", "R$74"],
-      ["13–24 unidades", "R$69"],
-      ["25–47 unidades", "R$64"],
-      ["Acima 48 unidades", "R$59"],
+      ["Mínimo 12 unidades", "R$84"],
+      ["13-24 unidades", "R$79"],
+      ["25-47 unidades", "R$74"],
+      ["Acima 48 unidades", "R$69"],
     ],
   },
   "regular-off": {
@@ -89,22 +119,66 @@ const products = {
       GG: ["Comprimento 78 cm", "Tórax 59 cm", "Mangas 25 cm"],
     },
     prices: [
-      ["Mínimo 12 unidades", "R$74"],
-      ["13–24 unidades", "R$69"],
-      ["25–47 unidades", "R$64"],
-      ["Acima 48 unidades", "R$59"],
+      ["Mínimo 12 unidades", "R$84"],
+      ["13-24 unidades", "R$79"],
+      ["25-47 unidades", "R$74"],
+      ["Acima 48 unidades", "R$69"],
     ],
   },
 };
 
+// [arquivo, nome, x, y, largura] dentro da célula de 120 × 120 do Figma
+const brands = [
+  ["stussy", "Stussy", 15, 30, 90],
+  ["carhartt", "Carhartt WIP", 25, 20, 70],
+  ["reebok", "Reebok", 15, 37, 90],
+  ["diadora", "Diadora", 15, 46, 90],
+  ["ellesse", "Ellesse", 25, 33, 75],
+  ["olympikus", "Olympikus", 17, 39, 85],
+  ["coca-cola", "Coca-Cola", 15, 46, 90],
+  ["ballantines", "Ballantine\u2019s", 15, 45, 90],
+  ["disney", "Disney", 15, 41, 90],
+  ["mtv", "MTV", 25, 38, 70],
+  ["hello-kitty", "Hello Kitty", 22, 28, 75],
+  ["smiley", "Smiley", 10, 43, 100],
+  ["cea", "C&amp;A", 20, 30, 80],
+  ["renner", "Renner", 30, 23, 60],
+  ["baw", "BAW", 10, 52, 100],
+  ["high", "High Company", 15, 44, 90],
+  ["cabana", "Cabana Burger", 15, 49, 90],
+  ["growth", "Growth", 13, 48, 95],
+];
+
+function brandStripMarkup() {
+  const cells = brands
+    .map(([slug, name, x, y, width]) => `<li class="brand-cell" data-brand="${slug}"><img src="images/logos/${slug}.svg" alt="${name}" style="--x: ${x}; --y: ${y}; --w: ${width}" /></li>`)
+    .join("");
+
+  return `<ul class="brand-strip" aria-label="Marcas com que Caiê Perez já colaborou">${cells}</ul>`;
+}
+
+function shotMarkup(prefix, frame, alt) {
+  const print = prefix.endsWith("-off") ? "estampa-escura" : "estampa-clara";
+
+  return `
+    <span class="shot" data-shot="${prefix}-${frame}">
+      <img class="shot-photo" src="images/${prefix}-${frame}.webp" alt="${alt}" />
+      <img class="shot-print" src="images/${print}.svg" alt="" />
+    </span>`;
+}
+
 function headerMarkup() {
-  const backHref = document.body.dataset.backHref;
-  const contactHref = document.body.dataset.contactHref;
-  const actionLink = backHref
-    ? `<a class="header-action-link" href="${backHref}" aria-label="Voltar ao catálogo"><img src="images/voltar.svg" alt="Voltar" /></a>`
-    : contactHref
-      ? `<a class="header-action-link" href="${contactHref}" aria-label="Ir para contato"><img src="images/contato.svg" alt="Contato" /></a>`
-      : "";
+  const isContact = document.body.classList.contains("contact-page");
+  const isHome = document.body.dataset.page === "home";
+  const action = (href, icon, label, className = "") =>
+    `<a class="header-action-link ${className}" href="${href}" aria-label="${label}"><img src="images/${icon}.svg" alt="" /></a>`;
+  // No Figma, o web tem "Voltar" fora da home e o mobile tem "Contato" em todas as telas.
+  const actionLink = isHome
+    ? action("/contato", "contato", "Ir para contato")
+    : action("/", "voltar", "Voltar ao catálogo", "only-web") +
+      (isContact
+        ? action("#contato", "contato", "Ir para o formulário de contato", "only-mobile")
+        : action("/contato", "contato", "Ir para contato", "only-mobile"));
   const announcementGroup = Array.from(
     { length: 12 },
     () => `<span>Pedidos e orçamentos apenas via WhatsApp</span><b aria-hidden="true">•</b>`,
@@ -118,14 +192,14 @@ function headerMarkup() {
           <div class="announcement-group">${announcementGroup}</div>
         </div>
       </div>
-      <nav class="main-nav${actionLink ? " has-header-action" : ""}" aria-label="Navegação principal">
-        <a class="brand placeholder-link" href="#" aria-label="Mini Merch">
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a class="brand" href="/" aria-label="Mini Merch — início">
           <img src="images/logo-mini-merch-final.svg" alt="Mini Merch" />
         </a>
         <span class="nav-space" aria-hidden="true"></span>
         ${actionLink}
       </nav>
-      <div class="tagline">Vestuário premium em quantidades viáveis para seu negócio</div>
+      <div class="tagline">Camisetas premium em quantidades viáveis para seu negócio</div>
     </header>`;
 }
 
@@ -152,105 +226,78 @@ function syncAnnouncementMarquee(header) {
   track.style.animationDelay = `-${elapsed}ms`;
 }
 
-function standardFooterMarkup() {
-  return `
-    <footer class="site-footer">
-      <div class="footer-grid">
-        <div><strong>Solicite seu orçamento</strong><br />Entre em contato</div>
-        <div><strong>Frete grátis</strong><br />Para todo estado<br />de São Paulo</div>
-      </div>
-      <div class="footer-contacts"><span>19 99881 1307</span><span>contato@minimerch.com.br</span></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
-    </footer>`;
-}
+function footerMarkup() {
+  const kind = document.body.dataset.productKey
+    ? "product"
+    : document.body.dataset.page === "home"
+      ? "home"
+      : "contact";
+  const accent = kind === "home" ? `<div class="home-footer-accent" aria-hidden="true"></div>` : "";
 
-function homeFooterMarkup() {
   return `
-    <footer class="site-footer home-footer">
-      <div class="home-footer-accent" aria-hidden="true"></div>
-      <div class="home-footer-spacer footer-spacer" aria-hidden="true"></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
-    </footer>`;
-}
-
-function contactFooterMarkup() {
-  return `
-    <footer class="site-footer contact-footer">
-      <div class="contact-footer-spacer footer-spacer" aria-hidden="true"></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
-    </footer>`;
-}
-
-function productFooterMarkup() {
-  return `
-    <footer class="site-footer product-footer">
-      <div class="product-footer-grid">
+    <footer class="site-footer ${kind}-footer">
+      ${accent}
+      <div class="footer-spacer" aria-hidden="true"></div>
+      <div class="product-footer-grid ${kind}-footer-grid">
         <div class="product-footer-contact">
           <p>Solicite seu orçamento<br /><strong>Entre em contato</strong></p>
-          <div><span>19 99881 1307</span><span>contato@minimerch.com.br</span></div>
+          <div><span>19 99881 1307</span><span>minimerch@icloud.com</span></div>
         </div>
-        <span class="product-footer-space" aria-hidden="true"></span>
+        <div class="product-footer-space" aria-hidden="true"></div>
         <div class="product-footer-shipping">
           <p><strong>Frete grátis</strong><br />Para todo estado de São Paulo</p>
           <span>Prazo de produção de até 15 dias corridos</span>
         </div>
       </div>
-      <div class="product-footer-spacer footer-spacer" aria-hidden="true"></div>
-      <div class="copyright">(C) 2027 Mini Merch. Todos os direitos reservados. <span class="made-by-dive">Made by DIVE</span></div>
+      <div class="copyright"><span class="copyright-text">(C) 2027 Mini Merch. Todos os direitos reservados.<span class="made-by-dive">Made by DIVE</span></span></div>
     </footer>`;
-}
-
-function footerMarkup() {
-  if (document.body.dataset.productKey) return productFooterMarkup();
-  if (document.body.dataset.page === "home") return homeFooterMarkup();
-  if (document.body.classList.contains("contact-page")) return contactFooterMarkup();
-  return standardFooterMarkup();
 }
 
 function productDetailMarkup(product) {
   const imageDescriptions = ["produto de frente", "produto de costas", "modelo de frente", "modelo de costas"];
   const images = [1, 2, 3, 4]
-    .map((number, index) => `
-      <figure>
-        <img src="images/${product.imagePrefix}-${number}.jpg" alt="${product.title} — ${imageDescriptions[index]}" />
-      </figure>`)
+    .map((frame, index) => `<figure>${shotMarkup(product.imagePrefix, frame, `${product.title} — ${imageDescriptions[index]}`)}</figure>`)
     .join("");
-
-  const specs = product.specs.map((spec) => `<li>${spec}</li>`).join("");
+  const spec = (text) => `<li>${text.replace("Estampas em silk", `Estampas <span class="only-web">em </span>silk`)}</li>`;
+  const specs = [product.specs.slice(0, 3), product.specs.slice(3)]
+    .map((group) => `<ul>${group.map(spec).join("")}</ul>`)
+    .join("");
   const sizes = Object.entries(product.sizes)
-    .map(([size, measurements]) => `
-      <div>
-        <dt>Medidas ${size}</dt>
-        <dd>${measurements.join("<br />")}</dd>
-      </div>`)
+    .map(([size, measurements]) => `<div><dt>Medidas ${size}</dt><dd>${measurements.join("<br />")}</dd></div>`)
     .join("");
+  // No mobile a faixa quebra em duas linhas: "Mínimo / 12 unidades", "13-24 / unidades".
+  const quantityMarkup = (quantity) => {
+    const cut = quantity.startsWith("Mínimo") ? quantity.indexOf(" ") : quantity.lastIndexOf(" ");
+    return `${quantity.slice(0, cut)} <br class="only-mobile" />${quantity.slice(cut + 1)}`;
+  };
   const prices = product.prices
     .map(([quantity, price]) => `
       <div class="product-price-row">
-        <span>${quantity}</span>
-        <strong><span>${price}<small>/u</small></span><em>3x sem juros</em></strong>
+        <span>${quantityMarkup(quantity)}</span>
+        <strong>${price}/u<br />3x sem juros</strong>
       </div>`)
     .join("");
 
   return `
+    <section class="hero detail-hero" aria-hidden="true">
+      <div class="hero-copy"><img src="images/eleve-4-linhas.svg" alt="" /></div>
+    </section>
     <section class="product-detail-stage" aria-labelledby="product-title">
       <div class="product-detail-gallery">${images}</div>
       <div class="product-detail-panel">
-        <div class="product-detail-heading">
-          <h1 id="product-title">${product.title}</h1>
-          <p>Liberdade para<br />montar sua grade</p>
-          <p>Pedidos e<br />orçamentos<br />somente<br />via WhatsApp</p>
+        <h1 class="pd-title" id="product-title">${product.title}</h1>
+        <div class="pd-fabric">${specs}</div>
+        <a class="pd-whatsapp" data-whatsapp-product="${product.title}" href="https://wa.me/5519998811307" target="_blank" rel="noopener noreferrer" aria-label="Pedir ${product.title} pelo WhatsApp">
+          <img src="images/whatsapp-final.svg" alt="" />
+        </a>
+        <p class="pd-whatsapp-note only-mobile">Pedidos e<br />orçamentos<br />somente<br />via WhatsApp</p>
+        <p class="pd-grade">Liberdade para <br class="only-web" /><strong>montar sua grade</strong></p>
+        <div class="pd-prices">${prices}</div>
+        <div class="pd-artwrap">
+          <p class="pd-art"><strong>Elaboramos estampas <br class="only-web" />com seu branding</strong></p>
+          <p class="pd-art-note">O design da estampa já <br class="only-web" />está incluso <br class="only-mobile" />no valor</p>
         </div>
-        <div class="product-detail-specs">
-          <ul>${specs}</ul>
-          <dl>${sizes}</dl>
-        </div>
-        <div class="product-detail-order">
-          <div class="product-price-rows">${prices}</div>
-          <a class="product-whatsapp-tower" data-whatsapp-product="${product.title}" href="https://wa.me/5519998811307" target="_blank" rel="noopener noreferrer" aria-label="Pedir ${product.title} pelo WhatsApp">
-            <img src="images/whatsapp-final.svg" alt="" />
-          </a>
-        </div>
+        <div class="pd-sizes"><dl>${sizes}</dl></div>
       </div>
     </section>
     <section class="product-detail-spacer" aria-hidden="true"></section>`;
@@ -266,6 +313,10 @@ document.querySelectorAll("[data-product-detail]").forEach((element) => {
   if (product) element.innerHTML = productDetailMarkup(product);
 });
 
+document.querySelectorAll("[data-brand-strip]").forEach((element) => {
+  element.innerHTML = brandStripMarkup();
+});
+
 document.querySelectorAll("[data-site-footer]").forEach((element) => {
   element.innerHTML = footerMarkup();
 });
@@ -274,11 +325,6 @@ document.querySelectorAll("[data-whatsapp-product]").forEach((link) => {
   const product = link.dataset.whatsappProduct;
   const message = `Olá! Gostaria de solicitar um orçamento para ${product}.`;
   link.href = `https://wa.me/5519998811307?text=${encodeURIComponent(message)}`;
-});
-
-document.addEventListener("click", (event) => {
-  const placeholder = event.target.closest(".placeholder-link");
-  if (placeholder) event.preventDefault();
 });
 
 document.querySelectorAll("[data-contact-form]").forEach((form) => {
@@ -307,7 +353,7 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
     gmailUrl.search = new URLSearchParams({
       view: "cm",
       fs: "1",
-      to: "contato@minimerch.com.br",
+      to: "minimerch@icloud.com",
       su: subject,
       body,
     });
@@ -318,33 +364,49 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
       return;
     }
 
-    window.location.href = `mailto:contato@minimerch.com.br?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:minimerch@icloud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 });
 
+// Os exemplos dos campos são diferentes no web e no mobile do Figma.
+const mobileLayout = window.matchMedia("(max-width: 900px)");
+function syncPlaceholders() {
+  document.querySelectorAll("[data-placeholder-mobile]").forEach((field) => {
+    field.dataset.placeholderWeb ??= field.placeholder;
+    field.placeholder = mobileLayout.matches ? field.dataset.placeholderMobile : field.dataset.placeholderWeb;
+  });
+}
+mobileLayout.addEventListener("change", syncPlaceholders);
+syncPlaceholders();
+
 const slideshowTimers = new WeakMap();
+
+function showFrame(shot, prefix, frame) {
+  shot.dataset.shot = `${prefix}-${frame}`;
+  shot.querySelector(".shot-photo").src = `images/${prefix}-${frame}.webp`;
+}
 
 function startProductSlideshow(card) {
   if (slideshowTimers.has(card)) return;
   const media = card.querySelector("[data-slideshow-prefix]");
-  const image = media?.querySelector("img");
+  const shot = media?.querySelector(".shot");
   const prefix = media?.dataset.slideshowPrefix;
-  if (!image || !prefix) return;
+  if (!shot || !prefix) return;
 
   let frame = 2;
-  image.src = `images/${prefix}-${frame}.jpg`;
+  showFrame(shot, prefix, frame);
   const timer = window.setInterval(() => {
     frame = (frame % 4) + 1;
-    image.src = `images/${prefix}-${frame}.jpg`;
+    showFrame(shot, prefix, frame);
   }, 1000);
-  slideshowTimers.set(card, { timer, image, prefix });
+  slideshowTimers.set(card, { timer, shot, prefix });
 }
 
 function stopProductSlideshow(card) {
   const slideshow = slideshowTimers.get(card);
   if (!slideshow) return;
   window.clearInterval(slideshow.timer);
-  slideshow.image.src = `images/${slideshow.prefix}-1.jpg`;
+  showFrame(slideshow.shot, slideshow.prefix, 1);
   slideshowTimers.delete(card);
 }
 
@@ -352,7 +414,7 @@ document.querySelectorAll(".product-card").forEach((card) => {
   card.querySelectorAll("[data-slideshow-prefix]").forEach((media) => {
     for (let frame = 2; frame <= 4; frame += 1) {
       const image = new Image();
-      image.src = `images/${media.dataset.slideshowPrefix}-${frame}.jpg`;
+      image.src = `images/${media.dataset.slideshowPrefix}-${frame}.webp`;
     }
   });
 
