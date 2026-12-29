@@ -549,13 +549,13 @@ img {
 }
 
 @media (width > 900px) {
-  .product-media .shot {
+  :is(.product-media, .product-detail-gallery) .shot {
     width: 100%;
     height: 100%;
   }
 
   /* Os originais já incluem o xadrez e a estampa. */
-  .product-media .shot[data-shot] picture .shot-photo {
+  :is(.product-media, .product-detail-gallery) .shot[data-shot] picture .shot-photo {
     inset: 0;
     width: 100%;
     height: 100%;
@@ -563,7 +563,7 @@ img {
     object-fit: contain;
   }
 
-  .product-media .shot-print {
+  :is(.product-media, .product-detail-gallery) .shot-print {
     display: none;
   }
 }

@@ -162,7 +162,10 @@ function shotMarkup(prefix, frame, alt) {
 
   return `
     <span class="shot" data-shot="${prefix}-${frame}">
-      <img class="shot-photo" src="images/${prefix}-${frame}.webp" alt="${alt}" />
+      <picture>
+        <source media="(width > 900px)" srcset="${catalogPhotoUrl(prefix, frame, true)}" />
+        <img class="shot-photo" src="${catalogPhotoUrl(prefix, frame, false)}" alt="${alt}" />
+      </picture>
       <img class="shot-print" src="images/${print}.svg" alt="" />
     </span>`;
 }
