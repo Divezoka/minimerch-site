@@ -548,6 +548,26 @@ img {
   border-bottom: var(--rule) solid var(--ink);
 }
 
+@media (width > 900px) {
+  .product-media .shot {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Os originais já incluem o xadrez e a estampa. */
+  .product-media .shot[data-shot] picture .shot-photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: none;
+    object-fit: contain;
+  }
+
+  .product-media .shot-print {
+    display: none;
+  }
+}
+
 .product-info {
   display: grid;
   height: calc(180 * var(--u) - var(--rule));
@@ -690,6 +710,13 @@ img {
 
 .pd-sizes {
   grid-area: 2 / 2 / 3 / 4;
+}
+
+@media (width > 900px) {
+  .pd-sizes {
+    font-size: calc(18 * var(--u));
+    line-height: calc(23 * var(--u));
+  }
 }
 
 .pd-sizes dl {
@@ -1048,7 +1075,9 @@ img {
 .made-by-dive {
   position: absolute;
   left: calc(100% + 1em);
-  color: #686868;
+  color: var(--ink);
+  /* A fonte fornecida não tem semibold. Engrossa o Regular só no crédito. */
+  -webkit-text-stroke: calc(0.35 * var(--u)) currentColor;
 }
 
 @media (max-width: 900px) {

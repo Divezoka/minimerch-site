@@ -47,10 +47,10 @@ const products = {
       GG: ["Comprimento 80 cm", "Tórax 61 cm", "Mangas 27 cm"],
     },
     prices: [
-      ["Mínimo 12 unidades", "R$94"],
-      ["13-24 unidades", "R$89"],
-      ["25-47 unidades", "R$84"],
-      ["Acima 48 unidades", "R$79"],
+      ["Mínimo 12 unidades", "R$99"],
+      ["13-24 unidades", "R$94"],
+      ["25-47 unidades", "R$89"],
+      ["Acima 48 unidades", "R$84"],
     ],
   },
   "oversized-off": {
@@ -71,10 +71,10 @@ const products = {
       GG: ["Comprimento 80 cm", "Tórax 61 cm", "Mangas 27 cm"],
     },
     prices: [
-      ["Mínimo 12 unidades", "R$94"],
-      ["13-24 unidades", "R$89"],
-      ["25-47 unidades", "R$84"],
-      ["Acima 48 unidades", "R$79"],
+      ["Mínimo 12 unidades", "R$99"],
+      ["13-24 unidades", "R$94"],
+      ["25-47 unidades", "R$89"],
+      ["Acima 48 unidades", "R$84"],
     ],
   },
   "regular-preto": {
@@ -249,7 +249,7 @@ function footerMarkup() {
           <span>Prazo de produção de até 15 dias corridos</span>
         </div>
       </div>
-      <div class="copyright"><span class="copyright-text">(C) 2027 Mini Merch. Todos os direitos reservados.<span class="made-by-dive">Made by DIVE</span></span></div>
+      <div class="copyright"><span class="copyright-text">(C) 2027 Mini Merch. Todos os direitos reservados.<span class="made-by-dive">MADE BY DIVE!</span></span></div>
     </footer>`;
 }
 
@@ -381,9 +381,15 @@ syncPlaceholders();
 
 const slideshowTimers = new WeakMap();
 
+function catalogPhotoUrl(prefix, frame, desktop) {
+  return `images/${desktop ? "catalog-desktop/" : ""}${prefix}-${frame}.webp`;
+}
+
 function showFrame(shot, prefix, frame) {
+  const desktopSource = shot.querySelector("picture source");
+  if (desktopSource) desktopSource.srcset = catalogPhotoUrl(prefix, frame, true);
+  shot.querySelector(".shot-photo").src = catalogPhotoUrl(prefix, frame, false);
   shot.dataset.shot = `${prefix}-${frame}`;
-  shot.querySelector(".shot-photo").src = `images/${prefix}-${frame}.webp`;
 }
 
 function startProductSlideshow(card) {
@@ -412,9 +418,10 @@ function stopProductSlideshow(card) {
 
 document.querySelectorAll(".product-card").forEach((card) => {
   card.querySelectorAll("[data-slideshow-prefix]").forEach((media) => {
+    const desktop = !mobileLayout.matches && media.querySelector("picture source");
     for (let frame = 2; frame <= 4; frame += 1) {
       const image = new Image();
-      image.src = `images/${media.dataset.slideshowPrefix}-${frame}.webp`;
+      image.src = catalogPhotoUrl(media.dataset.slideshowPrefix, frame, desktop);
     }
   });
 
