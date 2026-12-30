@@ -338,7 +338,7 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
     const name = data.get("name").trim();
     const email = data.get("email").trim();
     const phone = data.get("phone").trim();
-    const message = data.get("message").trim();
+    const message = data.get("message").trim().replace(/\r\n?|\n/g, "\r\n");
     const subject = `Orçamento Mini Merch — ${name}`;
     const body = [
       "Olá, Mini Merch!",
@@ -351,21 +351,7 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
       "",
       "Mensagem:",
       message,
-    ].join("\n");
-    const gmailUrl = new URL("https://mail.google.com/mail/");
-    gmailUrl.search = new URLSearchParams({
-      view: "cm",
-      fs: "1",
-      to: "minimerch@icloud.com",
-      su: subject,
-      body,
-    });
-    const emailWindow = window.open(gmailUrl, "_blank");
-
-    if (emailWindow) {
-      emailWindow.opener = null;
-      return;
-    }
+    ].join("\r\n");
 
     window.location.href = `mailto:minimerch@icloud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
